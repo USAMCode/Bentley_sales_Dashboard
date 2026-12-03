@@ -1,0 +1,96 @@
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/dm-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/dm-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body { @apply bg-canvas font-sans text-[14px] leading-[1.45] text-ink antialiased; font-feature-settings: 'ss01'; }
+  h1, h2, h3, h4 { @apply m-0 font-semibold tracking-[-0.01em]; }
+  button { font-family: inherit; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+  input[type='range'] { accent-color: #0E5D44; }
+}
+
+@layer components {
+  /* surfaces */
+  .card { @apply rounded-card border border-rule bg-surface p-4 shadow-card; }
+  .card__head { @apply mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1; }
+  .card__title { @apply text-[14.5px]; }
+  .card__hint { @apply text-[11px] text-ink-4; }
+  .hint { @apply text-[11.5px] text-ink-4; }
+  .muted { @apply text-ink-4; }
+  .num { @apply font-mono tabular-nums; }
+
+  /* kpi */
+  .kpi { @apply rounded-card border border-rule bg-surface p-4 shadow-card; }
+  .kpi--brand { @apply border-[#BFDBD0] bg-brand-tint; }
+  .kpi--navy { @apply border-navy bg-navy text-white; }
+  .kpi__label { @apply flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[.07em] text-ink-4; }
+  .kpi--navy .kpi__label { @apply text-[#8FA2BC]; }
+  .kpi__value { @apply mt-1.5 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em]; }
+  .kpi__sub { @apply mt-[3px] text-[11.5px] text-ink-3; }
+  .kpi--navy .kpi__sub { @apply text-[#B6C5D9]; }
+
+  /* chips & controls */
+  .chip { @apply cursor-pointer whitespace-nowrap rounded-full border border-transparent bg-surface-3 px-2.5 py-[5px] text-xs text-ink-2 hover:bg-[#E7EBF1]; }
+  .chip[aria-pressed='true'] { @apply bg-navy text-white; }
+  .chip--all[aria-pressed='true'] { @apply bg-brand; }
+  .chip--void { @apply opacity-50; }
+  .seg { @apply inline-flex rounded-full border border-rule bg-surface-3 p-[3px]; }
+  .seg__btn { @apply cursor-pointer whitespace-nowrap rounded-full border-none bg-transparent px-3 py-[5px] text-xs font-semibold text-ink-3; }
+  .seg__btn[aria-pressed='true'] { @apply bg-navy text-white; }
+  .btn { @apply cursor-pointer rounded-chip border border-rule bg-transparent px-[11px] py-[5px] text-xs text-ink-3 hover:border-rule-2 hover:text-ink; }
+  .inp { @apply rounded-chip border border-rule bg-white px-2.5 py-1.5 text-[12.5px] text-ink; font: inherit; font-size: 12.5px; }
+  .flabel { @apply text-[10.5px] font-semibold uppercase tracking-[.07em] text-ink-4; }
+
+  /* badges / signals */
+  .badge { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule bg-surface-3 px-2 py-0.5 text-[11.5px] text-ink-2; }
+  .dot { @apply inline-block h-2 w-2 shrink-0 rounded-full; }
+  .tag { @apply inline-block rounded bg-surface-3 px-[7px] py-px text-[10.5px] font-medium text-ink-3; }
+  .signal { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-[9px] py-0.5 text-[11.5px] font-semibold; }
+  .signal--green { @apply bg-pos-tint text-pos-ink; } .signal--green .dot { @apply bg-pos; }
+  .signal--amber { @apply bg-warn-tint text-warn-ink; } .signal--amber .dot { @apply bg-warn; }
+  .signal--red { @apply bg-neg-tint text-neg-ink; } .signal--red .dot { @apply bg-neg; }
+  .signal--sm { @apply px-[7px] py-px; }
+  .delta { @apply inline-flex items-center gap-[3px] rounded-chip px-1.5 py-px text-[11.5px] font-semibold; }
+  .delta--pos { @apply bg-pos-tint text-pos-ink; } .delta--neg { @apply bg-neg-tint text-[#A03253]; } .delta--flat { @apply bg-surface-3 text-ink-3; }
+
+  /* tables */
+  .tbl { @apply w-full border-collapse text-[13px]; }
+  .tbl th { @apply sticky top-0 z-[1] whitespace-nowrap border-b border-rule bg-surface-2 px-2.5 py-2 text-left text-[10.5px] font-semibold uppercase tracking-[.05em] text-ink-4; }
+  .tbl td { @apply border-b border-rule px-2.5 py-[9px] align-middle; }
+  .tbl--sm td { @apply px-[9px] py-[7px] text-[12.5px]; }
+  .tbl tbody tr:hover td { @apply bg-surface-2; }
+  .tbl .r { @apply text-right; }
+  .tbl tfoot td { @apply border-b-0 border-t-[1.5px] border-t-rule-2 bg-surface-2 font-semibold; }
+  .tbl tr.danger td { @apply bg-neg-tint; }
+  .tbl tr.danger:hover td { background: #F7DCE2; }
+  .sortbtn { @apply inline-flex cursor-pointer items-center gap-1 border-none bg-transparent p-0 font-[inherit] text-[length:inherit] font-semibold uppercase tracking-[inherit] text-[inherit] hover:text-ink; }
+
+  /* meters */
+  .meter { @apply h-[7px] overflow-hidden rounded-full bg-surface-3; }
+  .meter > i { @apply block h-full rounded-full bg-brand; }
+  .stackbar { @apply flex h-[9px] w-full overflow-hidden rounded-full bg-surface-3; }
+
+  /* layout helpers */
+  .grid-g { @apply grid gap-[15px]; }
+  .section { @apply mt-[18px]; }
+  .section__head { @apply mb-[11px] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1; }
+  .section__title { @apply text-[18px]; }
+  .section__desc { @apply text-[12.5px] text-ink-3; }
+  .minigrid { @apply grid gap-px overflow-hidden rounded-card border border-rule bg-rule; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .minicell { @apply bg-surface px-3.5 py-3; }
+  .minicell__v { @apply text-xl font-semibold; }
+  .minicell__l { @apply mt-0.5 text-[11px] text-ink-4; }
+  .scrollbox { @apply max-h-[520px] overflow-y-auto; }
+}
